@@ -49,6 +49,9 @@ const aiProjectVideos: MediaItem[] = [
     type: "video" as const,
     orientation: "portrait" as const,
   })),
+  { src: videoUrl("5.mp4"), poster: posterUrl("ai-project-5-web.mp4"), title: "AI项目 · 08", type: "video", orientation: "portrait" },
+  { src: videoUrl("6.mp4"), poster: posterUrl("ai-project-6-web.mp4"), title: "AI项目 · 09", type: "video", orientation: "portrait" },
+  { src: videoUrl("AI%E7%9F%AD%E7%89%87"), poster: posterUrl("ai-short-film.mp4"), title: "AI短片", type: "video", orientation: "landscape" },
 ];
 
 const categories: Category[] = [
@@ -115,6 +118,8 @@ const categories: Category[] = [
     })),
   },
 ];
+
+const totalWorks = categories.reduce((total, category) => total + category.media.length, 0);
 
 const processSteps = [
   { number: "01", title: "拆分剧本", en: "SCRIPT" },
@@ -337,7 +342,7 @@ export default function Home() {
             <blockquote>“我的技术与艺术结合起来，相信 AI 能帮我创造出完美的作品。”</blockquote>
             <dl>
               <div><dt>07</dt><dd>创作门类</dd></div>
-              <div><dt>32</dt><dd>线上作品</dd></div>
+              <div><dt>{totalWorks}</dt><dd>线上作品</dd></div>
               <div><dt>∞</dt><dd>持续创作</dd></div>
             </dl>
           </div>
@@ -378,7 +383,7 @@ export default function Home() {
             <div className="archive-intro">
               <span>FULL ARCHIVE</span>
               <p>影像不是装饰，<br />每一帧都是作品本身。</p>
-              <em>32 ITEMS / 07 CATEGORIES</em>
+              <em>{totalWorks} ITEMS / 07 CATEGORIES</em>
             </div>
             {categories.map((category) => (
               <section className="portfolio-group" id={category.id} key={category.id}>
